@@ -38,6 +38,7 @@ hidden:
   .gh-figures strong { display: block; font-size: 28px; font-weight: 700; margin-bottom: 0.25rem; }
   .gh-bar { height: 10px; border-radius: 5px; margin: 1.25rem 0 1rem; }
   .gh-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; list-style: none; margin: 0; padding: 0; color: #38bdae; font-size: 0.9rem; }
+  .gh-stat .gh-legend li { color: #38bdae; }
   .gh-legend span { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.4rem; }
 </style>
 
