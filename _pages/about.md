@@ -23,13 +23,20 @@ latest_posts:
   enabled: false
 ---
 
-I'm a final-year ECE (Data Science) student at **SRMIST Kattankulathur**, graduating in 2027, and currently a research intern at **IIT Kharagpur**. I work on **large language models (LLMs)**, **retrieval-augmented generation (RAG)** and **agentic AI**, as well as **federated learning**, **medical image analysis** and **explainable AI (XAI)**, with a focus on systems that are efficient and trustworthy enough to deploy.
+I'm a final-year ECE (Data Science) student at **SRMIST Kattankulathur**, graduating in 2027. I work on **large language models (LLMs)**, **retrieval-augmented generation (RAG)** and **agentic AI**, as well as **federated learning**, **medical image analysis** and **explainable AI (XAI)**, with a focus on systems that are efficient and trustworthy enough to deploy.
 
-My industry experience includes internships at **Farmience AgroTech**, **SRM Technologies** and **Intel's Unnati programme**. I have also co-authored **13 publications** and interned at **IIT Jammu**, **NIT Trichy**, **NIT Kurukshetra** and **IIIT Allahabad**.
+My industry experience includes internships at **Farmience AgroTech**, **SRM Technologies** and **Intel's Unnati programme**. I have also co-authored **13 publications** and interned at **IEEE EMBS SBC, IIT Kharagpur**, **IIT Jammu**, **NIT Trichy**, **NIT Kurukshetra** and **IIIT Allahabad**.
 
 **I'm looking for AI/ML internships now, including during my final semester, and full-time roles from 2027. I'm also open to research assistant, MS and PhD positions.**
 
 **Interests:** LLMs · RAG · Agentic AI · Federated Learning · Medical Image Analysis · Explainable AI · Self-Supervised Learning · TinyML
+
+<style>
+  /* The theme writes "selected publications" in lowercase. */
+  h2:has(> a[href$="/publications/"])::first-letter {
+    text-transform: uppercase;
+  }
+</style>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {

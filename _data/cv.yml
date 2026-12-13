@@ -26,17 +26,16 @@ cv:
           - "CGPA: 8.17/10 (up to 6th semester); currently in 7th semester"
 
     Experience:
-      - company: Indian Institute of Technology, Kharagpur
-        position: Research Intern (Remote)
+      - company: IEEE EMBS Student Branch Chapter, IIT Kharagpur
+        position: Intern (Remote)
         location: Kharagpur, West Bengal, India
         url: https://www.iitkgp.ac.in/
         start_date: 2026-08
-        end_date: present
+        end_date: 2026-11
         logo: iit_kgp_logo.png
         highlights:
           - "Supervisor: Dr. Ishita Maiti"
-          - Developing a GNN-driven multi-class segmentation pipeline for lung CT and chest X-ray scans, leveraging graph-structured representations for pathological region delineation.
-          - Designing graph neural network architectures to model spatial dependencies between anatomical regions for robust cross-modal medical image segmentation.
+          - Worked on multi-class segmentation of COVID-19 pulmonary findings in CT scans using Attention U-Net and graph neural networks.
 
       - company: Farmience AgroTech
         position: AI Development Intern (On-site)
@@ -46,8 +45,7 @@ cv:
         end_date: 2026-07
         logo: farmience_logo.jpg
         highlights:
-          - Built a Deep Q-Network agent within a Federated Learning framework to optimise irrigation scheduling and nutrient delivery for precision agriculture.
-          - Developed a computer vision pipeline for real-time crop anomaly detection integrated into autonomous agricultural systems.
+          - Contributed to synthetic data generation pipelines and researched AI model architectures.
 
       - company: DST-ANRF (SERB) Funded Project, SRMIST
         position: Student Researcher (Part-time)
@@ -82,7 +80,7 @@ cv:
         highlights:
           - "Supervisor: Dr. Ghanapriya Singh"
           - Developed FedDQPrune, a DQN-driven adaptive pruning framework for federated soybean yield prediction — RMSE 3.57 bu/acre, R² 0.87, outperforming FedAvg and FedPruning baselines; extended into FedDQN-Ctrl (SiMPaCT 2026).
-          - Reduced model size by 28.7% (628K → 448K parameters) with 28.7% communication savings via mask-aware federated aggregation for edge agricultural IoT deployment.
+          - Reduced model size by 28.7% (628K → 448K parameters) and communication cost by the same amount via mask-aware federated aggregation for edge agricultural IoT deployment.
 
       - company: Indian Institute of Technology, Jammu
         position: Research Intern (Remote)
@@ -93,14 +91,13 @@ cv:
         logo: iit_jammu_logo.png
         highlights:
           - "Supervisor: Dr. Badri Narayan Subudhi"
-          - Developed a tri-modal forgery detection framework (ResNet-50 visual + FFT frequency + HOG gradient) with TriModalCross-Attention fusion — 69.56% test accuracy and AUC-ROC 0.7614 on the RTM dataset.
-          - Deployed a 3-head ensemble meta-classifier with adaptive architecture scaling and EMA weight averaging, outperforming Generic CNN and ManTra-Net baselines.
+          - Contributed to a tri-modal document forgery detection framework (ResNet-50, FFT and HOG features with cross-attention fusion), reaching 69.56% test accuracy and 0.7614 AUC-ROC on the RTM dataset.
 
       - company: Intel Corporation — Unnati Industrial Training Programme
         position: Industrial Trainee
         location: Remote
         url: https://www.intel.com/content/www/us/en/homepage.html
-        start_date: 2025-04
+        start_date: 2025-05
         end_date: 2025-07
         logo: intel_logo.svg
         highlights:
@@ -128,8 +125,7 @@ cv:
         logo: iiit_allahabad_logo.png
         highlights:
           - "Supervisor: Dr. Ramesh Kumar Bhukya"
-          - Fine-tuned AI4Bharat IndicConformer (129M params) for low-resource Kashmiri ASR using NeMo with Hybrid CTC/RNNT decoding, reducing WER from 39.1% to 14% over 50 epochs.
-          - Built dynamic audio chunking, regex-based Kashmiri text normalisation, and a custom WER callback for real-time training monitoring across a 5,632-token multilingual vocabulary.
+          - Cut word error rate from 39.1% to 14% on low-resource Kashmiri speech recognition by fine-tuning AI4Bharat IndicConformer (129M parameters) with NeMo.
 
     Skills:
       - name: Machine Learning & Deep Learning

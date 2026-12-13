@@ -52,12 +52,24 @@ Jekyll::Hooks.register :pages, :post_render do |page|
     .cv .card ul.list-group > li.list-group-item::marker {
       content: none !important;
     }
-    div.date-column.has-cv-logo {
+    /* Same width for every entry, so dates, logos and titles line up. */
+    .cv div.date-column {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-top: 2.5rem;
-      width: 105px;
+      flex: 0 0 180px;
+      width: 180px;
+      max-width: 180px;
+      padding-top: 0;
+    }
+    .cv .card li.list-group-item > .row {
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      padding: 0.75rem 0;
+    }
+    .cv .card li.list-group-item > .row > div:not(.date-column) {
+      flex: 1 1 0;
+      min-width: 0;
     }
     .cv-open {
       background: none;
@@ -65,7 +77,6 @@ Jekyll::Hooks.register :pages, :post_render do |page|
       padding: 0;
       cursor: pointer;
       color: var(--global-theme-color);
-      margin-left: 1.5rem;
     }
     .cv-dialog {
       width: min(640px, 92vw);
@@ -96,6 +107,22 @@ Jekyll::Hooks.register :pages, :post_render do |page|
       margin: 0 0 0.75rem;
       opacity: 0.75;
     }
+    .cv-proof {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: var(--global-theme-color);
+    }
+    .cv-cert {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-top: 1rem;
+    }
+    .cv-cert[hidden] {
+      display: none;
+    }
     .cv-search {
       width: 100%;
       padding: 0.5rem 0.75rem;
@@ -113,7 +140,7 @@ Jekyll::Hooks.register :pages, :post_render do |page|
     <script>
     document.addEventListener("DOMContentLoaded", function () {
       var logoMap = {
-        "Indian Institute of Technology, Kharagpur":                     "/assets/img/iit_kgp_logo.png",
+        "IEEE EMBS Student Branch Chapter, IIT Kharagpur":               "/assets/img/iit_kgp_logo.png",
         "Farmience AgroTech":                                            "/assets/img/farmience_logo.jpg",
         "DST-ANRF (SERB) Funded Project, SRMIST":                       "/assets/img/srmist_logo.jpg",
         "SRM Technologies Private Limited":                              "/assets/img/srm_tech_logo.jpg",
@@ -139,6 +166,15 @@ Jekyll::Hooks.register :pages, :post_render do |page|
         dateCol.insertBefore(img, dateCol.firstChild);
         dateCol.classList.add("has-cv-logo");
       });
+
+      var certMap = {
+        "IEEE EMBS Student Branch Chapter, IIT Kharagpur": "/assets/img/certificates/exp-ieee-kgp.jpg",
+        "Farmience AgroTech": "/assets/img/certificates/exp-farmience.jpg",
+        "SRM Technologies Private Limited": "/assets/img/certificates/exp-srm-tech.jpg",
+        "Intel Corporation — Unnati Industrial Training Programme": "/assets/img/certificates/exp-intel.jpg",
+        "National Institute of Technology, Kurukshetra": "/assets/img/certificates/exp-nit-kurukshetra.jpg",
+        "Indian Institute of Information Technology, Allahabad": "/assets/img/certificates/exp-iiit-allahabad.jpg"
+      };
 
       // Show experience and education bullets in a dialog box.
       document.querySelectorAll("li.list-group-item").forEach(function (item) {
@@ -169,10 +205,28 @@ Jekyll::Hooks.register :pages, :post_render do |page|
 
         var open = document.createElement("button");
         open.type = "button";
-        open.className = "cv-open";
+        open.className = "cv-open " + companyEl.className; // same indent as the organisation name
         open.textContent = "View details";
         bullets.parentNode.insertBefore(open, bullets);
         dialog.appendChild(bullets);
+
+        if (certMap[company]) {
+          var proof = add(dialog, "button", "cv-proof", "View certificate");
+          proof.type = "button";
+          proof.setAttribute("aria-expanded", "false");
+          var cert = add(dialog, "img", "cv-cert", "");
+          cert.loading = "lazy";
+          cert.hidden = true;
+          cert.alt = "Certificate: " + company;
+          cert.src = certMap[company];
+          var showCert = function (on) {
+            cert.hidden = !on;
+            proof.setAttribute("aria-expanded", on);
+            proof.textContent = (on ? "Hide" : "View") + " certificate";
+          };
+          proof.addEventListener("click", function () { showCert(cert.hidden); });
+          dialog.addEventListener("close", function () { showCert(false); });
+        }
         document.body.appendChild(dialog);
 
         open.addEventListener("click", function () {
