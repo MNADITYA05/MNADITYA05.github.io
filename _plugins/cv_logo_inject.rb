@@ -59,6 +59,56 @@ Jekyll::Hooks.register :pages, :post_render do |page|
       padding-top: 2.5rem;
       width: 105px;
     }
+    .cv-open {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: var(--global-theme-color);
+      margin-left: 1.5rem;
+    }
+    .cv-dialog {
+      width: min(640px, 92vw);
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 10px;
+      background: var(--global-bg-color);
+      color: var(--global-text-color);
+    }
+    .cv-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.65);
+    }
+    .cv-dialog-close {
+      float: right;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--global-text-color);
+    }
+    .cv-dialog h4 {
+      margin: 0 0 0.25rem;
+    }
+    .cv-dialog p {
+      margin: 0 0 0.75rem;
+      opacity: 0.75;
+    }
+    .cv-search {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      margin: 0.5rem 0;
+      background: transparent;
+      color: var(--global-text-color);
+      border: 1px solid var(--global-divider-color);
+      border-radius: 8px;
+    }
+    .cv-scroll {
+      max-height: 520px;
+      overflow-y: auto;
+    }
     </style>
     <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -88,6 +138,95 @@ Jekyll::Hooks.register :pages, :post_render do |page|
         img.className = "cv-logo";
         dateCol.insertBefore(img, dateCol.firstChild);
         dateCol.classList.add("has-cv-logo");
+      });
+
+      // Show experience and education bullets in a dialog box.
+      document.querySelectorAll("li.list-group-item").forEach(function (item) {
+        var roleEl = item.querySelector("h6.title");
+        var companyEl = item.querySelector("h6:not(.title)");
+        var bullets = item.querySelector("ul.items");
+        if (!roleEl || !companyEl || !bullets) return;
+        var company = companyEl.textContent.trim();
+        var dates = item.querySelector("div.date-column span");
+        // Saved before the bullets move, so search still covers them.
+        item.setAttribute("data-cv-search", item.textContent.toLowerCase());
+
+        function add(parent, tag, className, text) {
+          var el = document.createElement(tag);
+          el.className = className;
+          el.textContent = text;
+          parent.appendChild(el);
+          return el;
+        }
+        var dialog = document.createElement("dialog");
+        dialog.className = "cv-dialog";
+        dialog.setAttribute("aria-label", roleEl.textContent.trim() + ", " + company);
+        var close = add(dialog, "button", "cv-dialog-close", "×");
+        close.type = "button";
+        close.setAttribute("aria-label", "Close");
+        add(dialog, "h4", "", roleEl.textContent.trim());
+        add(dialog, "p", "", company + (dates ? " · " + dates.textContent.trim() : ""));
+
+        var open = document.createElement("button");
+        open.type = "button";
+        open.className = "cv-open";
+        open.textContent = "View details";
+        bullets.parentNode.insertBefore(open, bullets);
+        dialog.appendChild(bullets);
+        document.body.appendChild(dialog);
+
+        open.addEventListener("click", function () {
+          dialog.showModal();
+        });
+        close.addEventListener("click", function () {
+          dialog.close();
+        });
+        // A click on the dimmed area outside the box closes it.
+        dialog.addEventListener("click", function (event) {
+          var box = dialog.getBoundingClientRect();
+          var outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+          if (event.target === dialog && outside) dialog.close();
+        });
+      });
+
+      // Put the Education card above the Experience card.
+      var cards = {};
+      document.querySelectorAll(".card").forEach(function (card) {
+        var heading = card.querySelector("h3, .card-title");
+        if (heading) cards[heading.textContent.trim()] = card;
+      });
+      if (cards.Education && cards.Experience) {
+        cards.Experience.parentNode.insertBefore(cards.Education, cards.Experience);
+      }
+
+      // Search box and scroll area for the Experience card only.
+      document.querySelectorAll(".card").forEach(function (card) {
+        var heading = card.querySelector("h3, .card-title");
+        var list = card.querySelector("ul.list-group");
+        if (!heading || !list || heading.textContent.trim() !== "Experience") return;
+        var search = document.createElement("input");
+        search.type = "search";
+        search.className = "cv-search";
+        search.placeholder = "Search experience";
+        search.setAttribute("aria-label", "Search experience");
+        var empty = document.createElement("p");
+        empty.textContent = "No matching experience.";
+        empty.style.display = "none";
+        list.parentNode.insertBefore(search, list);
+        list.parentNode.insertBefore(empty, list);
+        list.classList.add("cv-scroll");
+        search.addEventListener("input", function () {
+          var query = search.value.trim().toLowerCase();
+          var matches = 0;
+          Array.prototype.forEach.call(list.children, function (item) {
+            var text = item.getAttribute("data-cv-search") || item.textContent.toLowerCase();
+            var match = text.indexOf(query) !== -1;
+            item.style.display = match ? "" : "none";
+            if (match) matches++;
+          });
+          empty.style.display = matches ? "none" : "";
+          list.scrollTop = 0;
+        });
       });
     });
     </script>

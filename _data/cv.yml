@@ -23,7 +23,7 @@ cv:
         end_date: 2027
         logo: srmist_logo.jpg
         highlights:
-          - "Specialization in Data Science"
+          - "CGPA: 8.17/10 (up to 6th semester); currently in 7th semester"
 
     Experience:
       - company: Indian Institute of Technology, Kharagpur
@@ -41,6 +41,7 @@ cv:
       - company: Farmience AgroTech
         position: AI Development Intern (On-site)
         location: Chennai, India
+        url: https://farmience.com/
         start_date: 2026-06
         end_date: 2026-07
         logo: farmience_logo.jpg
@@ -51,17 +52,19 @@ cv:
       - company: DST-ANRF (SERB) Funded Project, SRMIST
         position: Student Researcher (Part-time)
         location: Chennai, India
+        url: https://www.srmist.edu.in/
         start_date: 2024-12
         end_date: 2026-02
         logo: srmist_logo.jpg
         highlights:
-          - "Supervisor: Dr. Varadaraju Magesh | Grant No: CRG/2022/005834"
+          - "Supervisor: Dr. Varadaraju Magesh; Grant No: CRG/2022/005834"
           - Delivered a validated clinical prototype for real-time orthodontic debonding force measurement using FSRs, custom PCB, and Arduino Mega 2560 — published in Trends in Biomaterials & Artificial Organs (2026).
           - Bridged embedded sensing and clinical orthodontics for quantitative intraoral pain assessment.
 
       - company: SRM Technologies Private Limited
         position: Business Intelligence & AI Strategy Intern (On-site)
         location: Chennai, India
+        url: https://www.srmtech.com/
         start_date: 2025-12
         end_date: 2026-01
         logo: srm_tech_logo.jpg
@@ -96,6 +99,7 @@ cv:
       - company: Intel Corporation — Unnati Industrial Training Programme
         position: Industrial Trainee
         location: Remote
+        url: https://www.intel.com/content/www/us/en/homepage.html
         start_date: 2025-04
         end_date: 2025-07
         logo: intel_logo.svg

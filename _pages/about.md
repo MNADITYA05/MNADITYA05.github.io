@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: >
   B.Tech ECE (Data Science) · <a href="https://www.srmist.edu.in/" target="_blank">SRMIST Kattankulathur</a> · Chennai, India
@@ -23,13 +23,13 @@ latest_posts:
   enabled: false
 ---
 
-I am a final-year B.Tech student in Electronics and Communication Engineering with a specialization in Data Science at **SRMIST Kattankulathur**. My research sits at the intersection of **federated learning**, **medical image analysis**, **explainable AI (XAI)**, and **TinyML** — building AI systems that are efficient, trustworthy, and deployable in resource-constrained environments.
+I'm a final-year ECE (Data Science) student at **SRMIST Kattankulathur**, graduating in 2027, and currently a research intern at **IIT Kharagpur**. I work on **large language models (LLMs)**, **retrieval-augmented generation (RAG)** and **agentic AI**, as well as **federated learning**, **medical image analysis** and **explainable AI (XAI)**, with a focus on systems that are efficient and trustworthy enough to deploy.
 
-I have had the opportunity to work with research groups at **IIT Kharagpur**, **IIT Jammu**, **NIT Kurukshetra**, **NIT Trichy**, and **IIIT Allahabad**, as well as industry experience at **SRM Technologies** and **Farmience AgroTech**. My work spans federated learning for healthcare, document image forgery detection, dental X-ray segmentation, and financial distress prediction.
+My industry experience includes internships at **Farmience AgroTech**, **SRM Technologies** and **Intel's Unnati programme**. I have also co-authored **13 publications** and interned at **IIT Jammu**, **NIT Trichy**, **NIT Kurukshetra** and **IIIT Allahabad**.
 
-I have authored and co-authored **13 publications** — including journal articles, conference papers, and book chapters — in venues spanning computer vision, biomedical engineering, and applied AI. I am actively seeking research opportunities (RA/MS/PhD) in federated learning, privacy-preserving ML, and efficient deep learning.
+**I'm looking for AI/ML internships now, including during my final semester, and full-time roles from 2027. I'm also open to research assistant, MS and PhD positions.**
 
-**Research Interests:** Federated Learning · Medical Image Analysis · Explainable AI · TinyML · Self-Supervised Learning · Agentic AI
+**Interests:** LLMs · RAG · Agentic AI · Federated Learning · Medical Image Analysis · Explainable AI · Self-Supervised Learning · TinyML
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
