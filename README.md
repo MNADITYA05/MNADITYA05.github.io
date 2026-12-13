@@ -22,11 +22,11 @@ Then open http://127.0.0.1:4000
 
 ## Where to edit
 
-| Content | File |
-| --- | --- |
-| Publications | `_bibliography/papers.bib` |
-| Experience and education | `_data/cv.yml` |
-| Pages | `_pages/` |
+| Content                  | File                       |
+| ------------------------ | -------------------------- |
+| Publications             | `_bibliography/papers.bib` |
+| Experience and education | `_data/cv.yml`             |
+| Pages                    | `_pages/`                  |
 
 Pushing to `main` deploys the site.
 
