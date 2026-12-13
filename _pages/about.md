@@ -11,13 +11,14 @@ profile:
   image_circular: false
   more_info: >
     <p>📧 mnaditya05@gmail.com</p>
-    <p>📍 Chennai, India</p>
 
-selected_papers: true
+selected_papers: false
 social: true
 
 announcements:
-  enabled: false
+  enabled: true
+  scrollable: true
+  limit:
 
 latest_posts:
   enabled: false
@@ -25,16 +26,24 @@ latest_posts:
 
 I'm a final-year ECE (Data Science) student at **SRMIST Kattankulathur**, graduating in 2027. I work on **large language models (LLMs)**, **retrieval-augmented generation (RAG)** and **agentic AI**, as well as **federated learning**, **medical image analysis** and **explainable AI (XAI)**, with a focus on systems that are efficient and trustworthy enough to deploy.
 
-My industry experience includes internships at **Farmience AgroTech**, **SRM Technologies** and **Intel's Unnati programme**. I have also co-authored **13 publications** and interned at **IEEE EMBS SBC, IIT Kharagpur**, **IIT Jammu**, **NIT Trichy**, **NIT Kurukshetra** and **IIIT Allahabad**.
+I have interned in industry at **Intel Unnati, SRM Technologies and Farmience AgroTech**, and in research at **IITs, NITs and IIIT Allahabad**, with **13 co-authored publications**.
 
 **I'm looking for AI/ML internships now, including during my final semester, and full-time roles from 2027. I'm also open to research assistant, MS and PhD positions.**
 
 **Interests:** LLMs · RAG · Agentic AI · Federated Learning · Medical Image Analysis · Explainable AI · Self-Supervised Learning · TinyML
 
 <style>
-  /* The theme writes "selected publications" in lowercase. */
-  h2:has(> a[href$="/publications/"])::first-letter {
+  /* The theme writes "news" in lowercase and links it to a page that does not exist. */
+  h2:has(> a[href$="/news/"])::first-letter {
     text-transform: uppercase;
+  }
+  h2 > a[href$="/news/"] {
+    pointer-events: none;
+  }
+  /* Fixed height, so older updates scroll. */
+  .news .table-responsive {
+    max-height: 10rem !important;
+    overflow-y: auto;
   }
 </style>
 
