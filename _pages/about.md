@@ -45,6 +45,11 @@ I have interned in industry at Intel Unnati, SRM Technologies and Farmience Agro
     max-height: 10rem !important;
     overflow-y: auto;
   }
+  /* Divider lines between updates. */
+  .news tr + tr > * {
+    /* box-shadow, because the theme forces table borders off */
+    box-shadow: inset 0 1px 0 var(--global-divider-color);
+  }
 </style>
 
 <script>
