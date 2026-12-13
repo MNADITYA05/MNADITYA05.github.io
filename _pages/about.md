@@ -24,11 +24,11 @@ latest_posts:
   enabled: false
 ---
 
-I'm a final-year ECE (Data Science) student at **SRMIST Kattankulathur**, graduating in 2027. I work on **large language models (LLMs)**, **retrieval-augmented generation (RAG)** and **agentic AI**, as well as **federated learning**, **medical image analysis** and **explainable AI (XAI)**, with a focus on systems that are efficient and trustworthy enough to deploy.
+I'm a final-year student graduating in 2027. I work on large language models (LLMs), retrieval-augmented generation (RAG) and agentic AI, as well as federated learning, medical image analysis and explainable AI (XAI), with a focus on systems that are efficient and trustworthy enough to deploy.
 
-I have interned in industry at **Intel Unnati, SRM Technologies and Farmience AgroTech**, and in research at **IITs, NITs and IIIT Allahabad**, with **13 co-authored publications**.
+I have interned in industry at Intel Unnati, SRM Technologies and Farmience AgroTech, and in research at IITs, NITs and IIIT Allahabad, with **13 co-authored publications**.
 
-**I'm looking for AI/ML internships now, including during my final semester, and full-time roles from 2027. I'm also open to research assistant, MS and PhD positions.**
+**I'm looking for AI/ML internships now**, including during my final semester, and full-time roles from 2027. I'm also open to research assistant, MS and PhD positions.
 
 **Interests:** LLMs · RAG · Agentic AI · Federated Learning · Medical Image Analysis · Explainable AI · Self-Supervised Learning · TinyML
 
