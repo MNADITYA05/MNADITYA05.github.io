@@ -173,7 +173,9 @@ Jekyll::Hooks.register :pages, :post_render do |page|
         "SRM Technologies Private Limited": "/assets/img/certificates/exp-srm-tech.jpg",
         "Intel Corporation — Unnati Industrial Training Programme": "/assets/img/certificates/exp-intel.jpg",
         "National Institute of Technology, Kurukshetra": "/assets/img/certificates/exp-nit-kurukshetra.jpg",
-        "Indian Institute of Information Technology, Allahabad": "/assets/img/certificates/exp-iiit-allahabad.jpg"
+        "Indian Institute of Information Technology, Allahabad": "/assets/img/certificates/exp-iiit-allahabad.jpg",
+        "National Institute of Technology, Tiruchirappalli": "/assets/img/certificates/exp-nit-trichy.jpg",
+        "Indian Institute of Technology, Jammu": "/assets/img/certificates/exp-iit-jammu.jpg"
       };
 
       // Show experience and education bullets in a dialog box.
