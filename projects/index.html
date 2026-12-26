@@ -4,9 +4,36 @@
   }
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://mnaditya05.github.io/projects/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
-  </script> <style>:root { --global-theme-color: #0f766e; --global-hover-color: #0f766e; }</style></head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">M N</span> Aditya </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">Talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/achievements/">Achievements </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Projects</h1> <p class="post-description">Selected research and applied machine learning projects.</p> </header> <article> <style>
+  </script> <style>:root { --global-theme-color: #0f766e; --global-hover-color: #0f766e; --global-bg-color: #faf9f6; --global-card-bg-color: #faf9f6; } html[data-theme="dark"] { --global-bg-color: #161614; --global-card-bg-color: #1e1e1b; }</style><style>
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+  @font-face { font-family: "Hanken Grotesk"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/hanken-grotesk-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+  body, h1, h2, h3, h4, h5, h6, p, li, a, input, button, th, td, .navbar { font-family: "Hanken Grotesk", system-ui, sans-serif !important; }
+  body, p, li, td { font-weight: 400; }
+  h1, h2, h3, .post-title { font-weight: 700 !important; }
+  strong, b, th { font-weight: 700; }
+  body { line-height: 1.6; }
+  html[data-theme="dark"] { --global-text-color: #d6d3cb; }
+  html[data-theme="dark"] strong, html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3 { color: #f5f3ee; }
+</style> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">M N</span> Aditya </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">Talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/achievements/">Achievements </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Projects</h1> <p class="post-description">Selected research and applied machine learning projects.</p> </header> <article> <style>
   .gh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-  .gh-card { border: 1px solid var(--global-divider-color); border-radius: 8px; padding: 1rem; }
+  .gh-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; width: 100%; text-align: left; background: transparent; color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 10px; padding: 1.1rem; cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .gh-card:hover, .gh-card:focus-visible { transform: translateY(-4px); border-color: var(--global-theme-color); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+  .gh-title { font-weight: 700; font-size: 1.15rem; }
+  .gh-tags { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.8rem; }
+  .gh-tags span::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; margin-right: 0.35rem; }
+  .t-fed { color: #9a5b00; } .t-med { color: #b4334a; } .t-xai { color: #6b46c1; }
+  html[data-theme="dark"] .t-fed { color: #e5a45c; } html[data-theme="dark"] .t-med { color: #e8788a; } html[data-theme="dark"] .t-xai { color: #b794f4; }
+  .gh-result { margin-top: auto; font-size: 0.95rem; opacity: 0.8; }
+  .gh-dialog { width: min(32rem, calc(100vw - 2rem)); margin: auto; padding: 0; background: var(--global-bg-color); color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 12px; }
+  .gh-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .gh-dialog-body { padding: 1.5rem; }
+  .gh-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .gh-dialog-head h3 { margin: 0 0 0.5rem; }
+  .gh-close { background: transparent; border: 0; color: inherit; font-size: 1.2rem; cursor: pointer; }
+  .gh-repo-link { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 0.4rem 1rem; }
+  .gh-repo-link i { font-size: 1.4rem; }
+  @media (prefers-reduced-motion: reduce) { .gh-card { transition: none; } .gh-card:hover, .gh-card:focus-visible { transform: none; } }
   #gh-all { max-height: 420px; overflow-y: auto; padding-right: 0.75rem; }
   .gh-row { border-bottom: 1px solid var(--global-divider-color); padding: 0.8rem 0; }
   .gh-name { font-weight: 600; overflow-wrap: anywhere; }
@@ -29,7 +56,11 @@
   .gh-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; list-style: none; margin: 0; padding: 0; color: #38bdae; font-size: 0.9rem; }
   .gh-stat .gh-legend li { color: #38bdae; }
   .gh-legend span { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.4rem; }
-</style> <div id="gh-projects" data-user="MNADITYA05" data-featured="DentoSeg-SSL-Self-Supervised-Dental-Panoramic-Segmentation,TinyFedPrompt,DealSight" data-hidden="MNADITYA05.github.io,MNADITYA05"> <p id="gh-status">Loading projects from GitHub…</p> <div id="gh-featured-section" hidden=""> <h2>Featured</h2> <div id="gh-featured" class="gh-grid"></div> </div> <div id="gh-all-section" hidden=""> <h2>All projects</h2> <input type="search" id="gh-search" class="gh-search" placeholder="Search by name, description or language" aria-label="Search projects"> <p id="gh-empty" hidden="">No matching projects.</p> <div id="gh-all"></div> </div> </div> <div class="gh-activity"> <div class="gh-cards"> <div class="gh-stat"> <h3>GitHub Activity</h3> <div class="gh-crop"><img src="https://streak-stats.demolab.com/?user=MNADITYA05&amp;hide_current_streak=true&amp;hide_longest_streak=true&amp;theme=tokyonight&amp;hide_border=true&amp;card_width=300&amp;background=00000000" alt="Total GitHub contributions" loading="lazy"></div> <div id="gh-figures" class="gh-figures" hidden=""> <div> <strong id="gh-repo-count"></strong>Repos</div> <div> <strong id="gh-project-count"></strong>Projects</div> <div> <strong id="gh-language-count"></strong>Languages</div> </div> </div> <div id="gh-chart" class="gh-stat" hidden=""> <h3>Projects by Language</h3> <div id="gh-bar" class="gh-bar" role="img" aria-label="Projects by main language"></div> <ul id="gh-legend" class="gh-legend"></ul> </div> </div> <p><a href="https://github.com/MNADITYA05?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub →</a></p> </div> <script>
+  .gh-dialog:focus { outline: none; }
+  .gh-close:focus { outline: none; }
+  .gh-close:focus-visible { outline: 2px solid var(--global-theme-color); }
+  .gh-close { width: 2rem; height: 2rem; padding: 0; border-radius: 50%; }
+</style> <div id="gh-projects" data-user="MNADITYA05" data-featured="DentoSeg-SSL-Self-Supervised-Dental-Panoramic-Segmentation,TinyFedPrompt,DealSight" data-hidden="MNADITYA05.github.io,MNADITYA05"> <div id="gh-featured-section"> <h2>Featured</h2> <div class="gh-grid"> <button type="button" class="gh-card" data-dialog="gh-dialog-1" aria-haspopup="dialog"> <span class="gh-title">DentoSeg-SSL</span> <span class="gh-tags"><span class="t-med">Medical imaging</span></span> <span class="gh-result">90.75% Dice</span> </button> <button type="button" class="gh-card" data-dialog="gh-dialog-2" aria-haspopup="dialog"> <span class="gh-title">TinyFedPrompt</span> <span class="gh-tags"><span class="t-fed">Federated and edge</span><span class="t-med">Medical imaging</span></span> <span class="gh-result">0.9509 AUC on chest X-ray</span> </button> <button type="button" class="gh-card" data-dialog="gh-dialog-3" aria-haspopup="dialog"> <span class="gh-title">DealSight</span> <span class="gh-tags"><span class="t-xai">Explainable AI</span></span> <span class="gh-result">SHAP explanations</span> </button> </div> <dialog class="gh-dialog" tabindex="-1" id="gh-dialog-1" aria-labelledby="gh-dialog-title-1"> <div class="gh-dialog-body"> <div class="gh-dialog-head"> <h3 id="gh-dialog-title-1">DentoSeg-SSL</h3> <form method="dialog"><button class="gh-close" aria-label="Close">✕</button></form> </div> <p class="gh-tags"><span class="t-med">Medical imaging</span></p> <p>Self-supervised U-Net segmentation of teeth in dental panoramic radiographs — 90.75% Dice, 82.01% IoU with SimCLR pretraining</p> <a class="gh-repo-link" href="https://github.com/MNADITYA05/DentoSeg-SSL-Self-Supervised-Dental-Panoramic-Segmentation" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View repository</a> </div> </dialog> <dialog class="gh-dialog" tabindex="-1" id="gh-dialog-2" aria-labelledby="gh-dialog-title-2"> <div class="gh-dialog-body"> <div class="gh-dialog-head"> <h3 id="gh-dialog-title-2">TinyFedPrompt</h3> <form method="dialog"><button class="gh-close" aria-label="Close">✕</button></form> </div> <p class="gh-tags"><span class="t-fed">Federated and edge</span><span class="t-med">Medical imaging</span></p> <p>Federated CoOp prompt tuning of BioMedCLIP for privacy-preserving pneumonia and COVID-19 detection on Raspberry Pi 4B</p> <a class="gh-repo-link" href="https://github.com/MNADITYA05/TinyFedPrompt" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View repository</a> </div> </dialog> <dialog class="gh-dialog" tabindex="-1" id="gh-dialog-3" aria-labelledby="gh-dialog-title-3"> <div class="gh-dialog-body"> <div class="gh-dialog-head"> <h3 id="gh-dialog-title-3">DealSight</h3> <form method="dialog"><button class="gh-close" aria-label="Close">✕</button></form> </div> <p class="gh-tags"><span class="t-xai">Explainable AI</span></p> <p>XGBoost-powered M&amp;A deal success predictor with SHAP explainability, SEC EDGAR real data ingestion, FastAPI backend, and Streamlit UI.</p> <a class="gh-repo-link" href="https://github.com/MNADITYA05/DealSight" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View repository</a> </div> </dialog> </div> <p id="gh-status">Loading projects from GitHub…</p> <div id="gh-all-section" hidden=""> <h2>All projects</h2> <input type="search" id="gh-search" class="gh-search" placeholder="Search by name, description or language" aria-label="Search projects"> <p id="gh-empty" hidden="">No matching projects.</p> <div id="gh-all"></div> </div> </div> <div class="gh-activity"> <div class="gh-cards"> <div class="gh-stat"> <h3>GitHub Activity</h3> <div class="gh-crop"><img src="https://streak-stats.demolab.com/?user=MNADITYA05&amp;hide_current_streak=true&amp;hide_longest_streak=true&amp;theme=tokyonight&amp;hide_border=true&amp;card_width=300&amp;background=00000000" alt="Total GitHub contributions" loading="lazy"></div> <div id="gh-figures" class="gh-figures" hidden=""> <div> <strong id="gh-repo-count"></strong>Repos</div> <div> <strong id="gh-project-count"></strong>Projects</div> <div> <strong id="gh-language-count"></strong>Languages</div> </div> </div> <div id="gh-chart" class="gh-stat" hidden=""> <h3>Projects by Language</h3> <div id="gh-bar" class="gh-bar" role="img" aria-label="Projects by main language"></div> <ul id="gh-legend" class="gh-legend"></ul> </div> </div> <p><a href="https://github.com/MNADITYA05?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub →</a></p> </div> <script>
   (function () {
     var root = document.getElementById("gh-projects");
     var status = document.getElementById("gh-status");
@@ -86,6 +117,18 @@
       document.getElementById("gh-bar").style.background = "linear-gradient(to right, " + slices.join(", ") + ")";
       document.getElementById("gh-chart").hidden = false;
     }
+    root.querySelectorAll(".gh-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        var dialog = document.getElementById(card.dataset.dialog);
+        dialog.showModal();
+        dialog.focus();
+      });
+    });
+    root.querySelectorAll(".gh-dialog").forEach(function (dialog) {
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    });
     fetch("https://api.github.com/users/" + user + "/repos?per_page=100&sort=pushed")
       .then(function (response) {
         if (!response.ok) throw new Error(response.status);
@@ -95,23 +138,12 @@
         var shown = repos.filter(function (r) {
           return !r.fork && r.description && hidden.indexOf(r.name) === -1;
         });
-        var top = featured
-          .map(function (name) {
-            return shown.find(function (r) {
-              return r.name === name;
-            });
-          })
-          .filter(Boolean);
         var rest = shown.filter(function (r) {
-          return top.indexOf(r) === -1;
-        });
-        top.forEach(function (r) {
-          render(r, document.getElementById("gh-featured"), "gh-card");
+          return featured.indexOf(r.name) === -1;
         });
         rest.forEach(function (r) {
           render(r, document.getElementById("gh-all"), "gh-row");
         });
-        document.getElementById("gh-featured-section").hidden = !top.length;
         document.getElementById("gh-all-section").hidden = !rest.length;
         status.hidden = true;
         drawChart(shown);
