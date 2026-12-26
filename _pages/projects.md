@@ -43,7 +43,8 @@ hidden:
   .gh-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
   .gh-dialog-head h3 { margin: 0 0 0.5rem; }
   .gh-close { background: transparent; border: 0; color: inherit; font-size: 1.2rem; cursor: pointer; }
-  .gh-repo-link { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 0.4rem 1rem; }
+  .gh-repo-link { display: inline-flex; align-items: center; gap: 0.5rem; background: color-mix(in srgb, var(--global-theme-color) 22%, var(--global-bg-color)); color: var(--global-text-color); border-radius: 999px; padding: 0.55rem 1.25rem; font-weight: 700; }
+  .gh-repo-link:hover, .gh-repo-link:focus-visible { background: color-mix(in srgb, var(--global-theme-color) 36%, var(--global-bg-color)); color: var(--global-text-color); text-decoration: none; }
   .gh-repo-link i { font-size: 1.4rem; }
   @media (prefers-reduced-motion: reduce) { .gh-card { transition: none; } .gh-card:hover, .gh-card:focus-visible { transform: none; } }
   #gh-all { max-height: 420px; overflow-y: auto; padding-right: 0.75rem; }
