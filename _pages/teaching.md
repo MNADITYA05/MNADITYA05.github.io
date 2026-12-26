@@ -38,7 +38,7 @@ nav_order: 6
 
 </ul>
 
-<dialog class="talk-dialog" id="talk-c-workshop" aria-labelledby="talk-c-workshop-title">
+<dialog class="talk-dialog" tabindex="-1" id="talk-c-workshop" aria-labelledby="talk-c-workshop-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="talk-c-workshop-title">Code to Core: C Programming</h4>
   <p class="text-muted">Dept. of ECE, SRMIST · 2026</p>
@@ -51,7 +51,7 @@ nav_order: 6
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/code-to-core.jpg' | relative_url }}" alt="Certificate: Code to Core: C Programming">
 </dialog>
 
-<dialog class="talk-dialog" id="talk-hydroponics" aria-labelledby="talk-hydroponics-title">
+<dialog class="talk-dialog" tabindex="-1" id="talk-hydroponics" aria-labelledby="talk-hydroponics-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="talk-hydroponics-title">AI and Computer Vision in Hydroponic Farming</h4>
   <p class="text-muted">Chettinad-Sarvalokaa Education International School · 2025</p>
@@ -64,7 +64,7 @@ nav_order: 6
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/chettinad-letter.jpg' | relative_url }}" alt="Appreciation letter: AI and Computer Vision in Hydroponic Farming">
 </dialog>
 
-<dialog class="talk-dialog" id="talk-ev-charging" aria-labelledby="talk-ev-charging-title">
+<dialog class="talk-dialog" tabindex="-1" id="talk-ev-charging" aria-labelledby="talk-ev-charging-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="talk-ev-charging-title">EV Charging</h4>
   <p class="text-muted">IE(I) Kattankulathur Local Centre · 2024</p>
@@ -87,13 +87,25 @@ nav_order: 6
   .talk-dialog img { display: block; max-width: 100%; height: auto; margin-top: 1rem; }
   .talk-dialog img[hidden] { display: none; }
   .talk-close { float: right; background: none; border: 0; font-size: 1.5rem; line-height: 1; color: inherit; cursor: pointer; }
+  .list-group-flush > li.list-group-item { cursor: pointer; padding-left: 0.75rem; padding-right: 0.75rem; transition: background-color 0.15s; }
+  .list-group-flush > li.list-group-item:hover, .list-group-flush > li.list-group-item:focus-within { background-color: color-mix(in srgb, var(--global-theme-color) 10%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .list-group-flush > li.list-group-item { transition: none; } }
+  .list-group-flush { padding-left: 0; }
+  .list-group-flush > li.list-group-item { padding-top: 0.9rem; padding-bottom: 0.9rem; background: transparent; color: inherit; border-top: 1px solid var(--global-divider-color); }
+  .list-group-flush > li.list-group-item:hover, .list-group-flush > li.list-group-item:focus-within { background: color-mix(in srgb, var(--global-theme-color) 10%, transparent); }
+  .talk-dialog:focus { outline: none; }
+  .talk-close:focus { outline: none; }
+  .talk-close:focus-visible { outline: 2px solid var(--global-theme-color); }
+  .talk-close { width: 2rem; height: 2rem; padding: 0; border-radius: 50%; }
 </style>
 
 <script>
   (function () {
     document.querySelectorAll("[data-open]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        document.getElementById(btn.dataset.open).showModal();
+        var dialog = document.getElementById(btn.dataset.open);
+        dialog.showModal();
+        dialog.focus();
       });
     });
     document.querySelectorAll(".talk-dialog").forEach(function (dialog) {
@@ -113,6 +125,12 @@ nav_order: 6
         }
       });
       dialog.addEventListener("close", function () { show(false); });
+    });
+    document.querySelectorAll(".list-group-flush > li.list-group-item").forEach(function (row) {
+      row.addEventListener("click", function (e) {
+        if (e.target.closest("button, a") || String(window.getSelection())) return;
+        row.querySelector("[data-open]").click();
+      });
     });
   })();
 </script>

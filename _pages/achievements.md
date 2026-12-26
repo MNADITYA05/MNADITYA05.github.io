@@ -71,7 +71,7 @@ nav_order: 7
   </li>
 </ul>
 
-<dialog class="talk-dialog" id="ach-code-merge" aria-labelledby="ach-code-merge-title">
+<dialog class="talk-dialog" tabindex="-1" id="ach-code-merge" aria-labelledby="ach-code-merge-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="ach-code-merge-title">2nd Place, Code Merge Hackathon</h4>
   <p class="text-muted">Taiwan-India Big Data Analytics Lab, SRMIST · 2025</p>
@@ -83,7 +83,7 @@ nav_order: 7
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/code-merge.jpg' | relative_url }}" alt="Certificate: 2nd Place, Code Merge Hackathon">
 </dialog>
 
-<dialog class="talk-dialog" id="ach-risxai" aria-labelledby="ach-risxai-title">
+<dialog class="talk-dialog" tabindex="-1" id="ach-risxai" aria-labelledby="ach-risxai-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="ach-risxai-title">2nd Prize, Paper Presentation, RISXAI</h4>
   <p class="text-muted">S.A. Engineering College, Chennai · 2024</p>
@@ -96,7 +96,7 @@ nav_order: 7
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/risxai.jpg' | relative_url }}" alt="Certificate: 2nd Prize, Paper Presentation, RISXAI">
 </dialog>
 
-<dialog class="talk-dialog" id="ach-iei" aria-labelledby="ach-iei-title">
+<dialog class="talk-dialog" tabindex="-1" id="ach-iei" aria-labelledby="ach-iei-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="ach-iei-title">IE(I) Active Student Award</h4>
   <p class="text-muted">The Institution of Engineers (India), Kattankulathur Local Centre · 2024</p>
@@ -109,7 +109,7 @@ nav_order: 7
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/iei-active-student.jpg' | relative_url }}" alt="Certificate: IE(I) Active Student Award">
 </dialog>
 
-<dialog class="talk-dialog" id="ach-aws-ai" aria-labelledby="ach-aws-ai-title">
+<dialog class="talk-dialog" tabindex="-1" id="ach-aws-ai" aria-labelledby="ach-aws-ai-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="ach-aws-ai-title">AWS Certified AI Practitioner</h4>
   <p class="text-muted">Amazon Web Services · 2026</p>
@@ -121,7 +121,7 @@ nav_order: 7
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/aws-ai-practitioner.jpg' | relative_url }}" alt="Certificate: AWS Certified AI Practitioner">
 </dialog>
 
-<dialog class="talk-dialog" id="ach-oracle" aria-labelledby="ach-oracle-title">
+<dialog class="talk-dialog" tabindex="-1" id="ach-oracle" aria-labelledby="ach-oracle-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="ach-oracle-title">Oracle Agentic AI Certified Foundations Associate</h4>
   <p class="text-muted">Oracle University · 2026</p>
@@ -133,7 +133,7 @@ nav_order: 7
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/oracle-agentic-ai.jpg' | relative_url }}" alt="Certificate: Oracle Agentic AI Certified Foundations Associate">
 </dialog>
 
-<dialog class="talk-dialog" id="ach-aws-cloud" aria-labelledby="ach-aws-cloud-title">
+<dialog class="talk-dialog" tabindex="-1" id="ach-aws-cloud" aria-labelledby="ach-aws-cloud-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="ach-aws-cloud-title">AWS Certified Cloud Practitioner</h4>
   <p class="text-muted">Amazon Web Services · 2026</p>
@@ -145,7 +145,7 @@ nav_order: 7
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/aws-cloud-practitioner.jpg' | relative_url }}" alt="Certificate: AWS Certified Cloud Practitioner">
 </dialog>
 
-<dialog class="talk-dialog" id="ach-nptel" aria-labelledby="ach-nptel-title">
+<dialog class="talk-dialog" tabindex="-1" id="ach-nptel" aria-labelledby="ach-nptel-title">
   <button type="button" class="talk-close" aria-label="Close">&times;</button>
   <h4 id="ach-nptel-title">Responsible &amp; Safe AI Systems</h4>
   <p class="text-muted">NPTEL, IIIT Hyderabad · 2026</p>
@@ -168,13 +168,22 @@ nav_order: 7
   .talk-close { float: right; background: none; border: 0; font-size: 1.5rem; line-height: 1; color: inherit; cursor: pointer; }
   .ach-list { list-style: none; padding: 0; margin-bottom: 2.5rem; }
   .ach-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--global-divider-color); }
+  .ach-list li { cursor: pointer; padding-left: 0.75rem; padding-right: 0.75rem; transition: background-color 0.15s; }
+  .ach-list li:hover, .ach-list li:focus-within { background-color: color-mix(in srgb, var(--global-theme-color) 10%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .ach-list li { transition: none; } }
+  .talk-dialog:focus { outline: none; }
+  .talk-close:focus { outline: none; }
+  .talk-close:focus-visible { outline: 2px solid var(--global-theme-color); }
+  .talk-close { width: 2rem; height: 2rem; padding: 0; border-radius: 50%; }
 </style>
 
 <script>
   (function () {
     document.querySelectorAll("[data-open]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        document.getElementById(btn.dataset.open).showModal();
+        var dialog = document.getElementById(btn.dataset.open);
+        dialog.showModal();
+        dialog.focus();
       });
     });
     document.querySelectorAll(".talk-dialog").forEach(function (dialog) {
@@ -195,6 +204,12 @@ nav_order: 7
         }
       });
       dialog.addEventListener("close", function () { show(false); });
+    });
+    document.querySelectorAll(".ach-list li").forEach(function (row) {
+      row.addEventListener("click", function (e) {
+        if (e.target.closest("button, a") || String(window.getSelection())) return;
+        row.querySelector("[data-open]").click();
+      });
     });
   })();
 </script>

@@ -7,9 +7,21 @@ nav: true
 nav_order: 3
 github_user: MNADITYA05
 featured:
-  - DentoSeg-SSL-Self-Supervised-Dental-Panoramic-Segmentation
-  - TinyFedPrompt
-  - DealSight
+  - repo: DentoSeg-SSL-Self-Supervised-Dental-Panoramic-Segmentation
+    title: DentoSeg-SSL
+    tags: [med]
+    result: 90.75% Dice
+    description: Self-supervised U-Net segmentation of teeth in dental panoramic radiographs — 90.75% Dice, 82.01% IoU with SimCLR pretraining
+  - repo: TinyFedPrompt
+    title: TinyFedPrompt
+    tags: [fed, med]
+    result: 0.9509 AUC on chest X-ray
+    description: Federated CoOp prompt tuning of BioMedCLIP for privacy-preserving pneumonia and COVID-19 detection on Raspberry Pi 4B
+  - repo: DealSight
+    title: DealSight
+    tags: [xai]
+    result: SHAP explanations
+    description: XGBoost-powered M&A deal success predictor with SHAP explainability, SEC EDGAR real data ingestion, FastAPI backend, and Streamlit UI.
 hidden:
   - MNADITYA05.github.io
   - MNADITYA05
@@ -17,7 +29,23 @@ hidden:
 
 <style>
   .gh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-  .gh-card { border: 1px solid var(--global-divider-color); border-radius: 8px; padding: 1rem; }
+  .gh-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; width: 100%; text-align: left; background: transparent; color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 10px; padding: 1.1rem; cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .gh-card:hover, .gh-card:focus-visible { transform: translateY(-4px); border-color: var(--global-theme-color); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+  .gh-title { font-weight: 700; font-size: 1.15rem; }
+  .gh-tags { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.8rem; }
+  .gh-tags span::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; margin-right: 0.35rem; }
+  .t-fed { color: #9a5b00; } .t-med { color: #b4334a; } .t-xai { color: #6b46c1; }
+  html[data-theme="dark"] .t-fed { color: #e5a45c; } html[data-theme="dark"] .t-med { color: #e8788a; } html[data-theme="dark"] .t-xai { color: #b794f4; }
+  .gh-result { margin-top: auto; font-size: 0.95rem; opacity: 0.8; }
+  .gh-dialog { width: min(32rem, calc(100vw - 2rem)); margin: auto; padding: 0; background: var(--global-bg-color); color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 12px; }
+  .gh-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .gh-dialog-body { padding: 1.5rem; }
+  .gh-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .gh-dialog-head h3 { margin: 0 0 0.5rem; }
+  .gh-close { background: transparent; border: 0; color: inherit; font-size: 1.2rem; cursor: pointer; }
+  .gh-repo-link { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 0.4rem 1rem; }
+  .gh-repo-link i { font-size: 1.4rem; }
+  @media (prefers-reduced-motion: reduce) { .gh-card { transition: none; } .gh-card:hover, .gh-card:focus-visible { transform: none; } }
   #gh-all { max-height: 420px; overflow-y: auto; padding-right: 0.75rem; }
   .gh-row { border-bottom: 1px solid var(--global-divider-color); padding: 0.8rem 0; }
   .gh-name { font-weight: 600; overflow-wrap: anywhere; }
@@ -40,14 +68,39 @@ hidden:
   .gh-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; list-style: none; margin: 0; padding: 0; color: #38bdae; font-size: 0.9rem; }
   .gh-stat .gh-legend li { color: #38bdae; }
   .gh-legend span { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.4rem; }
+  .gh-dialog:focus { outline: none; }
+  .gh-close:focus { outline: none; }
+  .gh-close:focus-visible { outline: 2px solid var(--global-theme-color); }
+  .gh-close { width: 2rem; height: 2rem; padding: 0; border-radius: 50%; }
 </style>
 
-<div id="gh-projects" data-user="{{ page.github_user }}" data-featured="{{ page.featured | join: ',' }}" data-hidden="{{ page.hidden | join: ',' }}">
-  <p id="gh-status">Loading projects from GitHub&hellip;</p>
-  <div id="gh-featured-section" hidden>
+<div id="gh-projects" data-user="{{ page.github_user }}" data-featured="{{ page.featured | map: 'repo' | join: ',' }}" data-hidden="{{ page.hidden | join: ',' }}">
+  <div id="gh-featured-section">
     <h2>Featured</h2>
-    <div id="gh-featured" class="gh-grid"></div>
+    <div class="gh-grid">
+{%- for item in page.featured %}
+      <button type="button" class="gh-card" data-dialog="gh-dialog-{{ forloop.index }}" aria-haspopup="dialog">
+        <span class="gh-title">{{ item.title }}</span>
+        <span class="gh-tags">{% for tag in item.tags %}<span class="t-{{ tag }}">{% case tag %}{% when 'fed' %}Federated and edge{% when 'med' %}Medical imaging{% when 'xai' %}Explainable AI{% endcase %}</span>{% endfor %}</span>
+        <span class="gh-result">{{ item.result }}</span>
+      </button>
+{%- endfor %}
+    </div>
+{%- for item in page.featured %}
+    <dialog class="gh-dialog" tabindex="-1" id="gh-dialog-{{ forloop.index }}" aria-labelledby="gh-dialog-title-{{ forloop.index }}">
+      <div class="gh-dialog-body">
+        <div class="gh-dialog-head">
+          <h3 id="gh-dialog-title-{{ forloop.index }}">{{ item.title }}</h3>
+          <form method="dialog"><button class="gh-close" aria-label="Close">&#10005;</button></form>
+        </div>
+        <p class="gh-tags">{% for tag in item.tags %}<span class="t-{{ tag }}">{% case tag %}{% when 'fed' %}Federated and edge{% when 'med' %}Medical imaging{% when 'xai' %}Explainable AI{% endcase %}</span>{% endfor %}</p>
+        <p>{{ item.description | escape }}</p>
+        <a class="gh-repo-link" href="https://github.com/{{ page.github_user }}/{{ item.repo }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View repository</a>
+      </div>
+    </dialog>
+{%- endfor %}
   </div>
+  <p id="gh-status">Loading projects from GitHub&hellip;</p>
   <div id="gh-all-section" hidden>
     <h2>All projects</h2>
     <input type="search" id="gh-search" class="gh-search" placeholder="Search by name, description or language" aria-label="Search projects">
@@ -133,6 +186,18 @@ hidden:
       document.getElementById("gh-bar").style.background = "linear-gradient(to right, " + slices.join(", ") + ")";
       document.getElementById("gh-chart").hidden = false;
     }
+    root.querySelectorAll(".gh-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        var dialog = document.getElementById(card.dataset.dialog);
+        dialog.showModal();
+        dialog.focus();
+      });
+    });
+    root.querySelectorAll(".gh-dialog").forEach(function (dialog) {
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    });
     fetch("https://api.github.com/users/" + user + "/repos?per_page=100&sort=pushed")
       .then(function (response) {
         if (!response.ok) throw new Error(response.status);
@@ -142,23 +207,12 @@ hidden:
         var shown = repos.filter(function (r) {
           return !r.fork && r.description && hidden.indexOf(r.name) === -1;
         });
-        var top = featured
-          .map(function (name) {
-            return shown.find(function (r) {
-              return r.name === name;
-            });
-          })
-          .filter(Boolean);
         var rest = shown.filter(function (r) {
-          return top.indexOf(r) === -1;
-        });
-        top.forEach(function (r) {
-          render(r, document.getElementById("gh-featured"), "gh-card");
+          return featured.indexOf(r.name) === -1;
         });
         rest.forEach(function (r) {
           render(r, document.getElementById("gh-all"), "gh-row");
         });
-        document.getElementById("gh-featured-section").hidden = !top.length;
         document.getElementById("gh-all-section").hidden = !rest.length;
         status.hidden = true;
         drawChart(shown);

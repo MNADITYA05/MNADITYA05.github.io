@@ -41,3 +41,21 @@ nav_order: 2
 {% bibliography %}
 
 </div>
+
+<style>
+  /* One colour per publication type: journal, conference, book chapter. */
+  .publications abbr.badge[data-type="J"] { background-color: #1d4ed8 !important; color: #fff !important; }
+  .publications abbr.badge[data-type="C"] { background-color: #15803d !important; color: #fff !important; }
+  .publications abbr.badge[data-type="BC"] { background-color: #a21c87 !important; color: #fff !important; }
+  html[data-theme="dark"] .publications abbr.badge[data-type="J"] { background-color: #6ea8fe !important; color: #111 !important; }
+  html[data-theme="dark"] .publications abbr.badge[data-type="C"] { background-color: #4cc38a !important; color: #111 !important; }
+  html[data-theme="dark"] .publications abbr.badge[data-type="BC"] { background-color: #ec7fd0 !important; color: #111 !important; }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".publications abbr.badge").forEach(function (badge) {
+      badge.dataset.type = badge.textContent.trim();
+    });
+  });
+</script>
