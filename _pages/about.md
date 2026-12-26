@@ -38,6 +38,7 @@ announcements:
 
       <div class="ab-callout"><strong>I'm looking for AI/ML internships now</strong>, including during my final semester, and full-time roles from 2027. I'm also open to research assistant, MS and PhD positions.</div>
     </div>
+
   </div>
 
   <h2>Selected work</h2>
