@@ -136,20 +136,44 @@ Jekyll::Hooks.register :pages, :post_render do |page|
       max-height: 520px;
       overflow-y: auto;
     }
+    /* Experience page: two columns and compact entries. */
+    .post-description { display: none; }
+    .cv-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .cv-cols > div { min-width: 0; }
+    .cv-cols .card { margin-top: 1rem !important; }
+    .cv .cv-cols .card li.list-group-item { padding-left: 0; padding-right: 0; }
+    .cv .cv-cols .card ul.list-group { padding-left: 15px; }
+    .cv .cv-cols .card li.list-group-item > .row { padding: 0.5rem 0; margin: 0; align-items: center; }
+    .cv .cv-cols li.list-group-item h6.title { margin-top: 0; line-height: 1.3; }
+    .cv .cv-cols div.date-column { flex: 0 0 64px; width: 64px; max-width: 64px; padding: 0; position: static; transform: none; align-self: center; }
+    .cv .cv-cols .cv-logo { width: 64px; height: 64px; margin: 0; padding: 4px; box-sizing: border-box; }
+    .cv .cv-cols li.list-group-item > .row > div:not(.date-column) { margin-top: 0 !important; padding: 0; }
+    .cv .cv-cols li.list-group-item h6 { margin-bottom: 0.2rem; }
+    .cv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 0.8rem; margin-bottom: 0.2rem; }
+    .cv-meta .location { margin: 0; font-size: inherit; }
+    .cv .cv-cols .cv-scroll .cv-meta .badge { display: none; } /* work dates are shown in the pop-up */
+    .cv-pdf-label { font-size: 1rem; font-weight: 600; margin-left: 0.35rem; vertical-align: middle; }
+    .post-title a { display: inline-flex; align-items: center; }
+    /* This page is wider than the rest of the site, so the two columns have room. */
+    @media (min-width: 992px) { .navbar > .container, .container[role="main"] { max-width: min(1180px, 100%) !important; } }
+    .cv .cv-cols li.list-group-item > .row > div:not(.date-column) { padding-left: 0.9rem; }
+    /* Taller scroll box on wide screens, so both columns end at about the same height. */
+    @media (min-width: 992px) { .cv .cv-cols .cv-scroll { max-height: 630px; } }
+    @media (max-width: 991px) { .cv-cols { grid-template-columns: minmax(0, 1fr); gap: 0; } }
     </style>
     <script>
     document.addEventListener("DOMContentLoaded", function () {
       var logoMap = {
         "IEEE EMBS Student Branch Chapter, IIT Kharagpur":               "/assets/img/iit_kgp_logo.png",
         "Farmience AgroTech":                                            "/assets/img/farmience_logo.jpg",
-        "DST-ANRF (SERB) Funded Project, SRMIST":                       "/assets/img/srmist_logo.jpg",
-        "SRM Technologies Private Limited":                              "/assets/img/srm_tech_logo.jpg",
+        "DST-ANRF (SERB) Funded Project, SRMIST":                       "/assets/img/srmist_logo_trim.png",
+        "SRM Technologies Private Limited":                              "/assets/img/srm_tech_logo_trim.png",
         "National Institute of Technology, Kurukshetra":                 "/assets/img/nit_kuk_logo.png",
         "Indian Institute of Technology, Jammu":                         "/assets/img/iit_jammu_logo.png",
         "Intel Corporation — Unnati Industrial Training Programme":      "/assets/img/intel_logo.svg",
         "National Institute of Technology, Tiruchirappalli":             "/assets/img/nit_trichy_logo.png",
         "Indian Institute of Information Technology, Allahabad":         "/assets/img/iiit_allahabad_logo.png",
-        "SRM Institute of Science and Technology":                       "/assets/img/srmist_logo.jpg"
+        "SRM Institute of Science and Technology":                       "/assets/img/srmist_logo_trim.png"
       };
       document.querySelectorAll("li.list-group-item").forEach(function (item) {
         var companyEl = item.querySelector("h6:not(.title)");
@@ -245,16 +269,6 @@ Jekyll::Hooks.register :pages, :post_render do |page|
         });
       });
 
-      // Put the Education card above the Experience card.
-      var cards = {};
-      document.querySelectorAll(".card").forEach(function (card) {
-        var heading = card.querySelector("h3, .card-title");
-        if (heading) cards[heading.textContent.trim()] = card;
-      });
-      if (cards.Education && cards.Experience) {
-        cards.Experience.parentNode.insertBefore(cards.Education, cards.Experience);
-      }
-
       // Search box and scroll area for the Experience card only.
       document.querySelectorAll(".card").forEach(function (card) {
         var heading = card.querySelector("h3, .card-title");
@@ -284,6 +298,77 @@ Jekyll::Hooks.register :pages, :post_render do |page|
           list.scrollTop = 0;
         });
       });
+      // Compact entries: a small logo, with dates and place on one line.
+      document.querySelectorAll(".cv li.list-group-item").forEach(function (item) {
+        var dateCol = item.querySelector("div.date-column");
+        var company = item.querySelector("h6:not(.title)");
+        if (!dateCol || !company) return;
+        var meta = document.createElement("div");
+        meta.className = "cv-meta";
+        var badge = dateCol.querySelector("span.badge");
+        var place = dateCol.querySelector(".location");
+        if (badge) meta.appendChild(badge);
+        if (place) meta.appendChild(place);
+        company.parentNode.insertBefore(meta, company.nextSibling);
+        item.querySelectorAll(".ml-md-4").forEach(function (el) {
+          el.classList.remove("ml-1", "ml-md-4");
+        });
+        company.parentNode.classList.remove("mt-2", "mt-md-0"); // equal space above and below, so the logo sits in the middle
+        var table = dateCol.querySelector("table");
+        if (table) table.remove();
+      });
+
+      // Two columns: work experience on the left, the short sections on the right.
+      var cards = {};
+      document.querySelectorAll(".cv .card").forEach(function (card) {
+        var heading = card.querySelector("h3, .card-title");
+        if (heading) cards[heading.textContent.trim()] = card;
+      });
+      if (cards["Contact Information"]) cards["Contact Information"].remove();
+      if (cards.Experience) {
+        var cols = document.createElement("div");
+        cols.className = "cv-cols";
+        var left = cols.appendChild(document.createElement("div"));
+        var right = cols.appendChild(document.createElement("div"));
+        cards.Experience.parentNode.insertBefore(cols, cards.Experience);
+        left.appendChild(cards.Experience);
+        ["Education", "Skills", "Languages"].forEach(function (name) {
+          if (cards[name]) right.appendChild(cards[name]);
+        });
+        cards.Experience.querySelector("h3, .card-title").textContent = "Work experience";
+      }
+
+      // Education: a short card, with the full degree name and place in the pop-up.
+      var study = cards.Education && cards.Education.querySelector("li.list-group-item");
+      if (study) {
+        var title = study.querySelector("h6.title");
+        var school = study.querySelector("h6:not(.title)");
+        var area = school && school.parentNode.querySelectorAll("h6:not(.title)")[1];
+        var where = study.querySelector(".location");
+        var details = Array.prototype.find.call(document.querySelectorAll("dialog.cv-dialog"), function (d) {
+          return d.getAttribute("aria-label") === title.textContent.trim() + ", " + school.textContent.trim();
+        });
+        var bulletList = details && details.querySelector("ul.items");
+        if (bulletList && area && where) {
+          [where, area].forEach(function (el) {
+            var bullet = document.createElement("li");
+            bullet.textContent = el.textContent.trim();
+            bulletList.insertBefore(bullet, bulletList.firstChild);
+            el.remove();
+          });
+          (title.querySelector("a") || title).textContent = "B.Tech ECE (Data Science)";
+        }
+      }
+
+      // Label the download button as the CV.
+      var pdf = document.querySelector(".post-title a");
+      if (pdf) {
+        pdf.setAttribute("aria-label", "Download CV (PDF)");
+        var label = document.createElement("span");
+        label.className = "cv-pdf-label";
+        label.textContent = "CV";
+        pdf.appendChild(label);
+      }
     });
     </script>
   JS

@@ -120,6 +120,11 @@ announcements:
   .ab-who { flex-basis: 100%; margin: 1.25rem 0 0; padding-top: 1.75rem; border-top: 1px solid var(--global-divider-color); }
   .ab-who strong { display: block; font-weight: 700; font-size: 1.35rem; margin-bottom: 0.35rem; }
   .ab-who a { text-decoration: underline; color: inherit; }
+  @media (min-width: 992px) {
+    /* Wider than the text above, so the heading sits further left and the four links fit on one line. */
+    .ab-contact { margin-left: calc(50% - min(1180px, 100vw - 4rem) / 2); margin-right: calc(50% - min(1180px, 100vw - 4rem) / 2); }
+    .ab-contact > div { flex: 0 0 auto; flex-wrap: nowrap; }
+  }
   /* The band ends the page, so drop the space under it. */
   body.sticky-bottom-footer { padding-bottom: 0; margin-bottom: 0; }
   /* Fixed height, so older updates scroll. */
