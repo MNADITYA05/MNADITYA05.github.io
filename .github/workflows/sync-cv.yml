@@ -10,13 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout portfolio repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v3
+        uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3
 
       - name: Install overleaf-git-sync
         run: uv tool install overleaf-git-sync
@@ -48,14 +49,44 @@ jobs:
           echo "Found PDF: $PDF"
           cp "$PDF" assets/pdf/M_N_ADITYA_CV.pdf
 
-      - name: Commit and push if PDF changed
+      - name: Validate downloaded PDF
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/pdf/M_N_ADITYA_CV.pdf
-          if git diff --staged --quiet; then
-            echo "CV unchanged, nothing to commit"
-          else
-            git commit -m "Auto-sync CV from Overleaf [skip ci]"
-            git push
+          FILE=assets/pdf/M_N_ADITYA_CV.pdf
+          SIZE=$(stat -c%s "$FILE" 2>/dev/null || stat -f%z "$FILE")
+          echo "PDF size: ${SIZE} bytes"
+
+          if [ "$SIZE" -lt 10000 ]; then
+            echo "Refusing to publish: file is only ${SIZE} bytes, suspiciously small for a CV PDF"
+            exit 1
           fi
+
+          if ! head -c 5 "$FILE" | grep -q "%PDF-"; then
+            echo "Refusing to publish: file does not start with the PDF magic bytes (%PDF-)"
+            echo "First bytes were:"
+            head -c 200 "$FILE"
+            exit 1
+          fi
+
+          if ! tail -c 1024 "$FILE" | grep -q "%%EOF"; then
+            echo "Refusing to publish: file has no %%EOF marker near the end, looks truncated"
+            exit 1
+          fi
+
+          echo "PDF looks valid"
+
+      - name: Open PR with updated CV
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          commit-message: "Auto-sync CV from Overleaf"
+          title: "Auto-sync CV from Overleaf"
+          body: |
+            Automated pull request from the `sync-cv` workflow.
+
+            This CV was pulled from Overleaf and passed the PDF validity check
+            (non-empty, correct magic bytes, has an %%EOF marker). It has **not**
+            been reviewed by a human. Please open the PDF and confirm it looks
+            correct before merging.
+          branch: automated/sync-cv
+          delete-branch: true
+          add-paths: assets/pdf/M_N_ADITYA_CV.pdf
+          labels: automated,cv-sync
