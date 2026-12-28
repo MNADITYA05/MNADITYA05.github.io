@@ -115,7 +115,7 @@ nav_order: 7
   <p class="text-muted">Amazon Web Services · 2026</p>
   <ul>
     <li>Issued 12 October 2026, valid until 12 October 2029</li>
-    <li>Validation number c33a091174784546ac788f99c5d3d321 · <a href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verify on AWS</a></li>
+    <li><a href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verify on AWS</a></li>
   </ul>
   <button type="button" class="talk-btn talk-proof" aria-expanded="false" data-kind="certificate">View certificate</button>
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/aws-ai-practitioner.jpg' | relative_url }}" alt="Certificate: AWS Certified AI Practitioner">
@@ -127,7 +127,7 @@ nav_order: 7
   <p class="text-muted">Oracle University · 2026</p>
   <ul>
     <li>Issued 9 December 2026, valid until 9 December 2028</li>
-    <li>Certificate number 103588348AAI26OFA; scan the QR code on the certificate to verify</li>
+    <li>Scan the QR code on the certificate to verify</li>
   </ul>
   <button type="button" class="talk-btn talk-proof" aria-expanded="false" data-kind="certificate">View certificate</button>
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/oracle-agentic-ai.jpg' | relative_url }}" alt="Certificate: Oracle Agentic AI Certified Foundations Associate">
@@ -139,7 +139,7 @@ nav_order: 7
   <p class="text-muted">Amazon Web Services · 2026</p>
   <ul>
     <li>Issued 2 December 2026, valid until 2 December 2029</li>
-    <li>Validation number 7543605719b84404832d7d7ae34a6975 · <a href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verify on AWS</a></li>
+    <li><a href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verify on AWS</a></li>
   </ul>
   <button type="button" class="talk-btn talk-proof" aria-expanded="false" data-kind="certificate">View certificate</button>
   <img hidden loading="lazy" src="{{ '/assets/img/certificates/aws-cloud-practitioner.jpg' | relative_url }}" alt="Certificate: AWS Certified Cloud Practitioner">
