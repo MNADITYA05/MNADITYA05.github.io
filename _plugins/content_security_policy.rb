@@ -7,6 +7,13 @@
 #   - Only applies to resources parsed after this tag, which is why it's
 #     injected immediately after <head> opens rather than before </head>.
 #
+# Cloudflare Web Analytics (static.cloudflareinsights.com for the beacon script,
+# cloudflareinsights.com for the data the beacon sends) is allowlisted below in
+# anticipation of _config.yml's analytics.cloudflare token being filled in — the
+# gem renders the beacon script whenever that value is non-blank, with no way to
+# gate the CSP on it from this plugin. If you later remove the Cloudflare token
+# instead of using it, these two origins can be dropped back out.
+#
 # Origins below were enumerated from _config.yml's third_party_libraries block
 # (all served from cdn.jsdelivr.net), the GitHub API fetch in _pages/projects.md,
 # the three GitHub-stats image widgets on the Projects page, the google_fonts
@@ -44,11 +51,11 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |page|
 
   csp_directives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://d1bxh8uas1mnw7.cloudfront.net https://badge.dimensions.ai https://embed.altmetric.com",
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://d1bxh8uas1mnw7.cloudfront.net https://badge.dimensions.ai https://embed.altmetric.com https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://badge.dimensions.ai",
     "font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com",
     "img-src 'self' data: https://streak-stats.demolab.com https://github-stats-extended.vercel.app https://github-profile-trophy.vercel.app",
-    "connect-src 'self' https://api.github.com https://badge.dimensions.ai",
+    "connect-src 'self' https://api.github.com https://badge.dimensions.ai https://cloudflareinsights.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
